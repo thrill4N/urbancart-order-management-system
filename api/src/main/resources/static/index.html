@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>UrbanCart reporting</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="UrbanCart home">UrbanCart<span>REPORTING</span></a>
+    <div class="top-actions">
+      <span id="connection-state" class="connection-state">Connecting</span>
+      <button id="export-button" type="button" class="button button-secondary" disabled>Export CSV</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Report navigation">
+      <p class="eyebrow">WORKSPACE</p>
+      <button id="reports-tab" type="button" class="nav-tab is-active">Reports</button>
+      <button id="tables-tab" type="button" class="nav-tab">Table browser</button>
+      <div id="report-navigation" class="report-navigation"></div>
+      <p class="sidebar-note">Read-only data from your existing database.</p>
+    </aside>
+    <main class="content">
+      <section id="report-view" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">URBANCART / ANALYTICS</p>
+            <h1 id="page-title">Reports</h1>
+            <p id="page-description" class="muted">Choose a report to view live business data.</p>
+          </div>
+        </div>
+        <div id="report-error" class="error-message" role="alert" hidden></div>
+        <form id="report-filter-form" class="filter-form panel" hidden></form>
+        <div id="report-content" class="panel">
+          <p class="muted">Loading reports…</p>
+        </div>
+      </section>
+      <section id="table-view" aria-labelledby="tables-title" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">URBANCART / DATA</p>
+            <h1 id="tables-title">Table browser</h1>
+            <p class="muted">Browse approved tables using read-only, bounded queries.</p>
+          </div>
+        </div>
+        <div class="toolbar panel">
+          <label for="table-select">Table</label>
+          <select id="table-select"></select>
+          <label for="table-sort">Sort by</label>
+          <select id="table-sort"></select>
+          <select id="table-direction" aria-label="Sort direction">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </div>
+        <form id="filter-form" class="filter-form panel"></form>
+        <div id="table-error" class="error-message" role="alert" hidden></div>
+        <div id="table-content" class="panel"></div>
+        <div class="pagination">
+          <button id="previous-page" type="button" class="button button-secondary">Previous</button>
+          <span id="page-label" class="muted">Page 1</span>
+          <button id="next-page" type="button" class="button button-secondary">Next</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

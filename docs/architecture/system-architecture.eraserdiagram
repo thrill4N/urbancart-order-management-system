@@ -1,0 +1,54 @@
+cloud-architecture-diagram
+title UrbanCart system architecture
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+textSize small
+
+// The dashboard runs in the user's browser; its static files ship inside the API.
+Browser {
+  Analyst
+  Dashboard [label: "UrbanCart dashboard"]
+}
+
+// All application components below run in one Spring Boot process.
+Application {
+  StaticAssets [label: "HTML CSS ES modules"]
+  ProfileSecurity [label: "Profile-based HTTP security"]
+  ResponseHeaders [label: "Security headers filter"]
+
+  ReportsApi [label: "GET /api/v1/reports"]
+  TablesApi [label: "GET /api/v1/tables"]
+  ReportService [label: "Report registry and service"]
+  TableService [label: "Table catalog and service"]
+  Caffeine [label: "Caffeine reports cache"]
+  Jdbc [label: "Read-only JDBC repositories"]
+  Health [label: "Actuator health and info"]
+  StartupCheck [label: "Startup report-view validation"]
+}
+
+// This database already exists. The app reads it and never applies schema changes.
+ExistingDatabase {
+  ReportingViews [label: "public reporting views"]
+  AllowedTables [label: "catalogued public tables"]
+}
+
+Analyst > Dashboard: Opens same-origin app
+Dashboard > StaticAssets: Loads HTML CSS and JavaScript
+Dashboard > ReportsApi: Requests report JSON
+Dashboard > TablesApi: Requests table JSON
+ProfileSecurity > ReportsApi: Enforces the active profile policy
+ProfileSecurity > TablesApi: Enforces the active profile policy
+ResponseHeaders > ReportsApi: Adds browser security headers
+ResponseHeaders > TablesApi: Adds browser security headers
+ReportsApi > ReportService: List metadata or run a report
+TablesApi > TableService: List tables or read a page
+ReportService > Caffeine: Cache report results for five minutes
+ReportService > Jdbc: Registered SQL and validated parameters
+TableService > Jdbc: Allowlisted identifiers and bound filters
+Jdbc > ReportingViews: Read-only SELECT
+Jdbc > AllowedTables: Read-only SELECT
+StartupCheck > ReportingViews: Confirms required views exist
+Analyst > Health: Checks health or info endpoint
+ProfileSecurity > Health: Health is public in staging
