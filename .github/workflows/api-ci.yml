@@ -33,5 +33,5 @@ jobs:
           cache: maven
           cache-dependency-path: api/pom.xml
       - name: Verify API
-        run: ./mvnw -B verify
+        run: bash ./mvnw -B verify
         working-directory: api
